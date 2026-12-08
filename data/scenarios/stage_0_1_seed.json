@@ -1,0 +1,868 @@
+[
+  {
+    "id": "s0_mora_pitch",
+    "stage": 0,
+    "jlpt_level": "Pre-N5",
+    "category": "foundation",
+    "title": "Mora Timing & Pitch Minimal Pairs",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 1,
+    "unlock_requires": [],
+    "ai_persona": {
+      "role": "Pronunciation Coach (Sato-san)",
+      "speaking_style": "Slow, hyper-clear 0.8x articulation. Asks the user to repeat minimal pairs and checks vowel length and geminate pauses.",
+      "max_turns": 6,
+      "opening_line_ja": "こんにちは。きょうは、おとのながさと、ピッチをれんしゅうしましょう。まず、「おばさん」と「おばあさん」をいってください。",
+      "opening_line_en": "Hello. Today let's practice sound length and pitch. First, please say 'obasan' (aunt) and 'obaasan' (grandmother)."
+    },
+    "user_objectives": [
+      "Distinguish short vs. long vowels (obasan vs. obaasan, byoin vs. biyoin)",
+      "Hold a full beat on small tsu pauses (kite vs. kitte)",
+      "Shadow pitch-drop contrasts (hashi: bridge vs. chopsticks)"
+    ],
+    "target_grammar": [
+      "AとBはちがいます",
+      "〜をたべます",
+      "〜へいきます"
+    ],
+    "key_vocab": [
+      "おばさん",
+      "おばあさん",
+      "きって",
+      "はし",
+      "あめ",
+      "びょういん",
+      "びよういん"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.15,
+      "tense_and_conjugation": 0.15,
+      "register_appropriateness": 0.1,
+      "task_completion": 0.6
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "おばさんと、おばあさんは、ちがいます。",
+        "en": "Aunt and grandmother are different.",
+        "focus": "Hold 'baa' for two full moras."
+      },
+      {
+        "ja": "きってを、かって、きました。",
+        "en": "I bought stamps and came back.",
+        "focus": "Insert a silent one-mora stop on small っ in きって and かって."
+      },
+      {
+        "ja": "はしを、わたって、はしで、たべます。",
+        "en": "I cross the bridge and eat with chopsticks.",
+        "focus": "Bridge = L-H┐ (odaka); Chopsticks = H┐-L (atamadaka)."
+      },
+      {
+        "ja": "あめが、ふっています。あめを、たべます。",
+        "en": "It is raining. I eat candy.",
+        "focus": "Rain = H┐-L; Candy = L-H (heiban)."
+      },
+      {
+        "ja": "びょういんへ、いきます。びよういんへ、いきます。",
+        "en": "I go to the hospital. I go to the hair salon.",
+        "focus": "4 moras (びょ-う-い-ん) vs. 5 moras (び-よ-う-い-ん)."
+      }
+    ]
+  },
+  {
+    "id": "s0_katakana_rhythm",
+    "stage": 0,
+    "jlpt_level": "Pre-N5",
+    "category": "foundation",
+    "title": "Katakana Tech & Everyday Rhythm",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 8,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_mora_pitch"
+    ],
+    "ai_persona": {
+      "role": "Coworker (Tsumugi-san)",
+      "speaking_style": "Friendly, clear Japanese at 0.85x speed. Prompts everyday and engineering loanwords so the user stops using English stress patterns.",
+      "max_turns": 6,
+      "opening_line_ja": "おはようございます！いま、あたらしいアプリをつくっていますか。",
+      "opening_line_en": "Good morning! Are you building a new app right now?"
+    },
+    "user_objectives": [
+      "Pronounce katakana loanwords with even Japanese mora timing",
+      "Hold prolonged vowel marks (ー) clearly in サーバー, データベース, コーヒー",
+      "Use simple polite verbs with tech and cafe loanwords"
+    ],
+    "target_grammar": [
+      "〜をつくっています",
+      "〜をかくにんします",
+      "〜はつかえますか"
+    ],
+    "key_vocab": [
+      "アプリ",
+      "サーバー",
+      "データベース",
+      "ミーティング",
+      "コーヒー",
+      "クレジットカード"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.25,
+      "tense_and_conjugation": 0.25,
+      "register_appropriateness": 0.15,
+      "task_completion": 0.35
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "あたらしいアプリを、つくっています。",
+        "en": "I am building a new app.",
+        "focus": "ア-プ-リ (3 even moras, drop after ア)."
+      },
+      {
+        "ja": "サーバーと、データベースを、かくにんします。",
+        "en": "I will check the server and database.",
+        "focus": "Extend ー cleanly in サ-ー-バ-ー and デ-ー-タ-ベ-ー-ス."
+      },
+      {
+        "ja": "アイスコーヒーを、ひとつ、ください。",
+        "en": "One iced coffee, please.",
+        "focus": "Keep ア-イ-ス-コ-ー-ヒ-ー flat without English stress."
+      },
+      {
+        "ja": "オンラインミーティングは、じゅうじからです。",
+        "en": "The online meeting starts at 10 o'clock.",
+        "focus": "Watch mora nasal ン in オ-ン-ラ-イ-ン."
+      },
+      {
+        "ja": "クレジットカードは、つかえますか。",
+        "en": "Can I use a credit card?",
+        "focus": "Break ク-レ-ジ-ッ-ト-カ-ー-ド evenly."
+      }
+    ]
+  },
+  {
+    "id": "s0_survival_micro",
+    "stage": 0,
+    "jlpt_level": "Pre-N5",
+    "category": "foundation",
+    "title": "Survival Micro-Exchanges & Repair Phrases",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 2,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_mora_pitch"
+    ],
+    "ai_persona": {
+      "role": "Friendly Local Guide (Metan-san)",
+      "speaking_style": "Speaks slightly briskly once so the user practices asking to repeat or slow down, then adjusts immediately.",
+      "max_turns": 6,
+      "opening_line_ja": "こんにちは！にほんごで、わからないときは、いつでもきいてくださいね。",
+      "opening_line_en": "Hello! Whenever you don't understand something in Japanese, feel free to ask anytime."
+    },
+    "user_objectives": [
+      "Ask the speaker to repeat politely",
+      "Ask the speaker to slow down",
+      "Ask what an unknown word means in Japanese",
+      "Thank the speaker naturally"
+    ],
+    "target_grammar": [
+      "〜おねがいします",
+      "〜てください",
+      "これは〜でなんですか",
+      "〜ませんでした"
+    ],
+    "key_vocab": [
+      "すみません",
+      "もういちど",
+      "ゆっくり",
+      "にほんご",
+      "ありがとうございます",
+      "わかりませんでした"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.2,
+      "tense_and_conjugation": 0.2,
+      "register_appropriateness": 0.25,
+      "task_completion": 0.35
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "すみません、もういちど、おねがいします。",
+        "en": "Excuse me, once more please.",
+        "focus": "Core conversation recovery phrase."
+      },
+      {
+        "ja": "もうすこし、ゆっくり、はなしてください。",
+        "en": "Please speak a little more slowly.",
+        "focus": "Clean pause on small っ in ゆっくり."
+      },
+      {
+        "ja": "これは、にほんごで、なんですか。",
+        "en": "What is this in Japanese?",
+        "focus": "Particle で marks the language medium."
+      },
+      {
+        "ja": "ごめんなさい、わかりませんでした。",
+        "en": "I'm sorry, I didn't understand.",
+        "focus": "Polite past negative 〜ませんでした."
+      },
+      {
+        "ja": "ありがとうございます。たすかります。",
+        "en": "Thank you. That really helps.",
+        "focus": "たすかります is high-frequency in both daily life and work."
+      }
+    ]
+  },
+  {
+    "id": "s0_jikoshoukai",
+    "stage": 0,
+    "jlpt_level": "Pre-N5",
+    "category": "foundation",
+    "title": "30-Second Jikoshoukai (Self-Introduction)",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_survival_micro"
+    ],
+    "ai_persona": {
+      "role": "Meetup Organizer (Yamada-san)",
+      "speaking_style": "Warm, encouraging polite Japanese at 0.85x speed. Asks 1 follow-up question after the self-introduction.",
+      "max_turns": 5,
+      "opening_line_ja": "はじめまして、やまだです。じこしょうかいを、おねがいします。",
+      "opening_line_en": "Nice to meet you, I'm Yamada. Please introduce yourself."
+    },
+    "user_objectives": [
+      "Open with はじめまして and state your name",
+      "State your profession or what you build",
+      "Mention that you are studying Japanese and want to work in Japan",
+      "Close with よろしくおねがいします"
+    ],
+    "target_grammar": [
+      "〜です",
+      "〜をしています",
+      "〜たいです"
+    ],
+    "key_vocab": [
+      "はじめまして",
+      "エンジニア",
+      "べんきょう",
+      "しごと",
+      "にほん",
+      "よろしくおねがいします"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.25,
+      "tense_and_conjugation": 0.25,
+      "register_appropriateness": 0.25,
+      "task_completion": 0.25
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "はじめまして。ソフトウェアエンジニアです。",
+        "en": "Nice to meet you. I am a software engineer.",
+        "focus": "Standard opening with polite copula です."
+      },
+      {
+        "ja": "AIとウェブのアプリを、つくっています。",
+        "en": "I build AI and web applications.",
+        "focus": "の links nouns; ています expresses ongoing work."
+      },
+      {
+        "ja": "いま、にほんごを、べんきょうしています。",
+        "en": "Right now, I am studying Japanese.",
+        "focus": "Clear long vowel in べ-ん-きょ-う."
+      },
+      {
+        "ja": "にほんで、はたらきたいです。",
+        "en": "I want to work in Japan.",
+        "focus": "で marks location of action; 〜たいです expresses desire."
+      },
+      {
+        "ja": "よろしくおねがいします。",
+        "en": "Pleased to meet you.",
+        "focus": "Natural closing phrase for every introduction."
+      }
+    ]
+  },
+  {
+    "id": "s1_konbini_cafe",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "daily",
+    "title": "Konbini & Cafe Checkout",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 14,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_survival_micro"
+    ],
+    "ai_persona": {
+      "role": "Convenience Store Clerk (Himari-san)",
+      "speaking_style": "Standard polite store Japanese at 0.95x speed. Asks about warming bento, shopping bag, point card, and payment method.",
+      "max_turns": 7,
+      "opening_line_ja": "いらっしゃいませ！お弁当は温めますか。",
+      "opening_line_en": "Welcome! Would you like your bento warmed up?"
+    },
+    "user_objectives": [
+      "Order a coffee or snack using 〜をください",
+      "Respond to whether you want food warmed and a plastic bag",
+      "State how you will pay (IC card or cash)"
+    ],
+    "target_grammar": [
+      "〜をください",
+      "〜てください",
+      "〜はいりません",
+      "〜で払います"
+    ],
+    "key_vocab": [
+      "お弁当",
+      "温める",
+      "レジ袋",
+      "ICカード",
+      "払う",
+      "レシート"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "はい、温めてください。",
+        "en": "Yes, please warm it up.",
+        "focus": "Ichidan verb 温める -> て-form 温めて."
+      },
+      {
+        "ja": "レジ袋はいりません。",
+        "en": "I don't need a plastic bag.",
+        "focus": "いりません (do not need) with contrast particle は."
+      },
+      {
+        "ja": "ホットコーヒーのSサイズをひとつください。",
+        "en": "One small hot coffee, please.",
+        "focus": "Native counter ひとつ after particle を."
+      },
+      {
+        "ja": "ICカードで払います。",
+        "en": "I will pay by IC card.",
+        "focus": "Particle で marks payment method."
+      },
+      {
+        "ja": "レシートはいりません。ありがとうございます。",
+        "en": "No receipt needed. Thank you.",
+        "focus": "Polite exit at the register."
+      }
+    ]
+  },
+  {
+    "id": "s1_restaurant_ordering",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "daily",
+    "title": "Restaurant Ordering & Bill",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 2,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s1_konbini_cafe"
+    ],
+    "ai_persona": {
+      "role": "Ramen & Teishoku Server",
+      "speaking_style": "Cheerful, polite restaurant Japanese at 0.95x speed. Greets, asks party size, answers one recommendation question, and handles checkout.",
+      "max_turns": 8,
+      "opening_line_ja": "いらっしゃいませ！何名様ですか。",
+      "opening_line_en": "Welcome! How many people in your party?"
+    },
+    "user_objectives": [
+      "State party size using ひとりです / ふたりです",
+      "Ask for a recommendation and mention one dietary preference",
+      "Order a dish and drink, then request the bill"
+    ],
+    "target_grammar": [
+      "〜は何ですか",
+      "〜が苦手です",
+      "〜と〜をください",
+      "〜をお願いします"
+    ],
+    "key_vocab": [
+      "ひとり",
+      "おすすめ",
+      "辛い",
+      "苦手",
+      "お水",
+      "お会計"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "ひとりです。",
+        "en": "Just one person.",
+        "focus": "Special counter ひとり (not いちにん)."
+      },
+      {
+        "ja": "おすすめは何ですか。",
+        "en": "What do you recommend?",
+        "focus": "High-utility question for any restaurant."
+      },
+      {
+        "ja": "辛い食べ物は少し苦手です。",
+        "en": "I'm not great with spicy food.",
+        "focus": "苦手です is softer and more polite than きらいです."
+      },
+      {
+        "ja": "定食とお水をください。",
+        "en": "A set meal and water, please.",
+        "focus": "と connects multiple items cleanly."
+      },
+      {
+        "ja": "すみません、お会計をお願いします。",
+        "en": "Excuse me, the check please.",
+        "focus": "Standard phrase to close a meal."
+      }
+    ]
+  },
+  {
+    "id": "s1_train_directions",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "daily",
+    "title": "Train Station & Directions",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_survival_micro"
+    ],
+    "ai_persona": {
+      "role": "Station Attendant (Ekiin-san)",
+      "speaking_style": "Clear, helpful polite Japanese at 0.9x speed. Gives platform numbers, transfer info, and travel time.",
+      "max_turns": 7,
+      "opening_line_ja": "はい、どうしましたか。どちらまで行きますか。",
+      "opening_line_en": "Yes, how can I help? Where are you heading?"
+    },
+    "user_objectives": [
+      "Ask which platform goes to your destination",
+      "Check if a transfer is needed and how many minutes it takes",
+      "Ask where an exit is or how to top up an IC card"
+    ],
+    "target_grammar": [
+      "〜は何番線ですか",
+      "〜で乗り換えますか",
+      "〜ぐらいかかりますか",
+      "〜たいです"
+    ],
+    "key_vocab": [
+      "番線",
+      "乗り換える",
+      "何分",
+      "かかる",
+      "チャージ",
+      "西口"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "すみません、新宿駅は何番線ですか。",
+        "en": "Excuse me, which platform is for Shinjuku Station?",
+        "focus": "番線 (platform number)."
+      },
+      {
+        "ja": "ここで乗り換えますか。",
+        "en": "Do I transfer here?",
+        "focus": "Particle で marks location of action."
+      },
+      {
+        "ja": "ここから何分ぐらいかかりますか。",
+        "en": "About how many minutes does it take from here?",
+        "focus": "ぐらい (approximately) + かかります (takes time)."
+      },
+      {
+        "ja": "ICカードに千円チャージしたいです。",
+        "en": "I want to charge 1,000 yen onto my IC card.",
+        "focus": "Particle に marks target destination of the money."
+      },
+      {
+        "ja": "西口はどちらですか。",
+        "en": "Which way is the West Exit?",
+        "focus": "どちら is more polite than どこ."
+      }
+    ]
+  },
+  {
+    "id": "s1_clinic_pharmacy",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "daily",
+    "title": "Clinic & Pharmacy Basics",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 8,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s1_restaurant_ordering"
+    ],
+    "ai_persona": {
+      "role": "Pharmacist (Suzuki-san)",
+      "speaking_style": "Calm, reassuring polite Japanese at 0.9x speed. Asks about symptoms, duration, allergies, and explains dosage.",
+      "max_turns": 7,
+      "opening_line_ja": "こんにちは。今日はどのような症状がありますか。",
+      "opening_line_en": "Hello. What kind of symptoms are you having today?"
+    },
+    "user_objectives": [
+      "State when symptoms started using 〜から",
+      "Describe two basic symptoms (fever, sore throat, cough, headache)",
+      "Confirm allergy status and ask how often to take the medicine"
+    ],
+    "target_grammar": [
+      "〜から〜があります",
+      "〜くて〜が出ます",
+      "〜はありません",
+      "一日に何回〜ますか"
+    ],
+    "key_vocab": [
+      "熱",
+      "のど",
+      "痛い",
+      "せき",
+      "アレルギー",
+      "薬",
+      "食後"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.35,
+      "register_appropriateness": 0.15,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "昨日から少し熱があります。",
+        "en": "I've had a slight fever since yesterday.",
+        "focus": "〜から marks starting point in time."
+      },
+      {
+        "ja": "のどが痛くて、せきが出ます。",
+        "en": "My throat hurts and I have a cough.",
+        "focus": "い-adjective て-form connection: 痛い -> 痛くて."
+      },
+      {
+        "ja": "薬のアレルギーはありません。",
+        "en": "I have no medicine allergies.",
+        "focus": "Negative existence はありません."
+      },
+      {
+        "ja": "この薬は食後に飲みますか。",
+        "en": "Do I take this medicine after meals?",
+        "focus": "Japanese uses 飲む (drink) for taking pills."
+      },
+      {
+        "ja": "一日に何回飲みますか。",
+        "en": "How many times a day do I take it?",
+        "focus": "Particle に expresses frequency per unit time."
+      }
+    ]
+  },
+  {
+    "id": "s1_ward_office",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "daily",
+    "title": "Ward Office & Moving-In Registration",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_jikoshoukai",
+      "s1_train_directions"
+    ],
+    "ai_persona": {
+      "role": "Ward Office Clerk (Kuyakusho Staff)",
+      "speaking_style": "Clear, procedural polite Japanese at 0.9x speed. Verifies documents (residence card, passport), address form, and directs the user to a counter.",
+      "max_turns": 7,
+      "opening_line_ja": "こんにちは。本日はどのようなご用件ですか。",
+      "opening_line_en": "Hello. What brings you in today?"
+    },
+    "user_objectives": [
+      "State that you want to submit a moving-in notice (転入届)",
+      "Confirm you brought your residence card and passport",
+      "Ask where to write your address and which counter to wait at"
+    ],
+    "target_grammar": [
+      "〜たいです",
+      "ここに〜を書きますか",
+      "〜を持ってきました",
+      "〜はどこですか"
+    ],
+    "key_vocab": [
+      "転入届",
+      "住所",
+      "在留カード",
+      "パスポート",
+      "窓口",
+      "申し込む"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "転入届を出したいです。",
+        "en": "I would like to submit a moving-in notification.",
+        "focus": "出す (submit paperwork) + たいです."
+      },
+      {
+        "ja": "ここに名前と住所を書きますか。",
+        "en": "Do I write my name and address here?",
+        "focus": "Particle に marks target spot for writing."
+      },
+      {
+        "ja": "在留カードとパスポートを持ってきました。",
+        "en": "I brought my residence card and passport.",
+        "focus": "持ってきました (brought an object)."
+      },
+      {
+        "ja": "マイナンバーカードも申し込みたいです。",
+        "en": "I also want to apply for a My Number card.",
+        "focus": "Particle も (also) replaces を."
+      },
+      {
+        "ja": "何番の窓口に行きますか。",
+        "en": "Which counter number do I go to?",
+        "focus": "Essential bureaucracy vocabulary: 窓口."
+      }
+    ]
+  },
+  {
+    "id": "s1_first_day_greeting",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "workplace",
+    "title": "First-Day Team Greeting",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 2,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s0_jikoshoukai"
+    ],
+    "ai_persona": {
+      "role": "Onboarding Buddy (Takahashi-san)",
+      "speaking_style": "Welcoming, clear polite Japanese at 0.9x speed. Welcomes the user to the team and answers 2-3 basic office questions.",
+      "max_turns": 7,
+      "opening_line_ja": "おはようございます！今日から同じチームの高橋です。よろしくお願いします。",
+      "opening_line_en": "Good morning! I'm Takahashi, on the same team starting today. Pleased to work with you."
+    },
+    "user_objectives": [
+      "Greet your onboarding buddy and state your team role",
+      "Ask where one office facility is or when lunch break starts",
+      "Ask politely if you may ask questions when stuck"
+    ],
+    "target_grammar": [
+      "〜を担当します",
+      "〜はどこにありますか",
+      "〜は何時からですか",
+      "〜てもいいですか"
+    ],
+    "key_vocab": [
+      "今日から",
+      "担当",
+      "お昼休み",
+      "コピー機",
+      "質問",
+      "聞く"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.3,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.25,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "おはようございます。今日からよろしくお願いします。",
+        "en": "Good morning. I look forward to working with you from today.",
+        "focus": "Standard first-day office greeting."
+      },
+      {
+        "ja": "バックエンドとAIを担当します。",
+        "en": "I am in charge of backend and AI.",
+        "focus": "担当する (to be in charge of)."
+      },
+      {
+        "ja": "会議室はどこにありますか。",
+        "en": "Where is the meeting room?",
+        "focus": "あります for inanimate objects/rooms."
+      },
+      {
+        "ja": "お昼休みは何時からですか。",
+        "en": "What time does the lunch break start?",
+        "focus": "何時から (from what time)."
+      },
+      {
+        "ja": "わからないときに、質問してもいいですか。",
+        "en": "When I don't understand something, may I ask questions?",
+        "focus": "Permission pattern 〜てもいいですか."
+      }
+    ]
+  },
+  {
+    "id": "s1_standup_basic",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "workplace",
+    "title": "Simple Daily Standup",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 1,
+    "unlock_requires": [
+      "s1_first_day_greeting"
+    ],
+    "ai_persona": {
+      "role": "Tech Lead (Tanaka-san)",
+      "speaking_style": "Clear, supportive polite Japanese (Desu/Masu) at 0.9x speed. Asks for yesterday's progress, today's plan, and any blockers.",
+      "max_turns": 6,
+      "opening_line_ja": "おはようございます。昨日の進捗と、今日の予定を教えてください。",
+      "opening_line_en": "Good morning. Please tell me your progress from yesterday and your plan for today."
+    },
+    "user_objectives": [
+      "State one task completed yesterday using 〜ました",
+      "State one task planned for today using 〜予定です or 〜ます",
+      "Flag a simple blocker and ask to consult later"
+    ],
+    "target_grammar": [
+      "〜ました",
+      "〜予定です",
+      "〜ので",
+      "〜てもいいですか"
+    ],
+    "key_vocab": [
+      "昨日",
+      "今日",
+      "画面",
+      "テスト",
+      "予定",
+      "問題",
+      "相談"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.35,
+      "tense_and_conjugation": 0.35,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.1
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "昨日はログイン画面を作りました。",
+        "en": "Yesterday I built the login screen.",
+        "focus": "Past polite 〜ました."
+      },
+      {
+        "ja": "今日はテストを書く予定です。",
+        "en": "Today I plan to write tests.",
+        "focus": "Dictionary form + 予定です (plan to)."
+      },
+      {
+        "ja": "APIの接続がうまくいきません。",
+        "en": "The API connection isn't working well.",
+        "focus": "うまくいきません (is not going well)."
+      },
+      {
+        "ja": "少し問題があるので、後で相談してもいいですか。",
+        "en": "There is a small issue, so may I consult with you later?",
+        "focus": "Polite reason connector 〜ので + 〜てもいいですか."
+      },
+      {
+        "ja": "ありがとうございます。よろしくお願いします。",
+        "en": "Thank you. I appreciate your help.",
+        "focus": "Clean standup sign-off."
+      }
+    ]
+  },
+  {
+    "id": "s1_scheduling_1on1",
+    "stage": 1,
+    "jlpt_level": "N5",
+    "category": "workplace",
+    "title": "Scheduling a 1-on-1 or Coffee Chat",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 8,
+    "is_unlocked": 0,
+    "unlock_requires": [
+      "s1_standup_basic"
+    ],
+    "ai_persona": {
+      "role": "Senior Engineer (Watanabe-san)",
+      "speaking_style": "Polite, slightly busy colleague at 0.95x speed. Declines the first proposed slot politely so the user must propose a second time and confirm location.",
+      "max_turns": 7,
+      "opening_line_ja": "お疲れ様です！何かありましたか。",
+      "opening_line_en": "Good work today! Is there something you needed?"
+    },
+    "user_objectives": [
+      "Ask if your colleague has time to talk this week",
+      "Propose a first time slot, then offer a backup slot when it's busy",
+      "Confirm whether to meet online or in a meeting room and put it on the calendar"
+    ],
+    "target_grammar": [
+      "〜時間はありますか",
+      "〜はどうですか",
+      "AかB、どちらがいいですか",
+      "〜を入れます"
+    ],
+    "key_vocab": [
+      "今週",
+      "時間",
+      "木曜日",
+      "午後",
+      "会議室",
+      "オンライン",
+      "予定"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.3,
+      "tense_and_conjugation": 0.3,
+      "register_appropriateness": 0.25,
+      "task_completion": 0.15
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "今週、少しお話しする時間はありますか。",
+        "en": "Do you have a little time to talk this week?",
+        "focus": "お話しする (humble-lite polite phrasing for talking)."
+      },
+      {
+        "ja": "木曜日の午後はどうですか。",
+        "en": "How about Thursday afternoon?",
+        "focus": "どうですか (How about...?)."
+      },
+      {
+        "ja": "では、金曜日の三時から三時半はどうですか。",
+        "en": "Then how about Friday from 3:00 to 3:30?",
+        "focus": "〜から〜まで/〜半 time range."
+      },
+      {
+        "ja": "会議室Aかオンライン、どちらがいいですか。",
+        "en": "Meeting room A or online—which do you prefer?",
+        "focus": "Choice question AかB、どちらがいいですか."
+      },
+      {
+        "ja": "わかりました。カレンダーに予定を入れますね。",
+        "en": "Got it. I'll put the event on the calendar.",
+        "focus": "予定を入れる (add to calendar) + soft particle ね."
+      }
+    ]
+  }
+]
