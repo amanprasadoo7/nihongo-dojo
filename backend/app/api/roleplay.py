@@ -1,9 +1,31 @@
 import base64
+import json
 from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
+from app.config import settings
 from app.db import database as db
 
 router = APIRouter(tags=["roleplay"])
+
+
+def _get_opening_hint_chips(unit_id: str | None, scenario_id: str) -> list[dict]:
+    if not settings.roadmap_file_path.exists():
+        return []
+    try:
+        roadmap = json.loads(settings.roadmap_file_path.read_text(encoding="utf-8"))
+        for unit in roadmap.get("units", []):
+            if unit_id and unit.get("id") != unit_id:
+                continue
+            for node in unit.get("nodes", []):
+                if node.get("type") == "roleplay" and (
+                    node.get("scenario_id") == scenario_id or unit_id
+                ):
+                    chips = node.get("opening_hint_chips", [])
+                    if chips:
+                        return chips
+    except Exception:
+        return []
+    return []
 
 
 class SetProviderRequest(BaseModel):
@@ -26,7 +48,14 @@ async def set_llm_provider(req: SetProviderRequest, request: Request):
 
 
 @router.websocket("/ws/roleplay/{session_id}")
-async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = None):
+async def roleplay_ws(
+    ws: WebSocket,
+    session_id: str,
+    provider: str | None = None,
+    guided_mode: bool = False,
+    unit_id: str | None = None,
+    max_turns: int | None = None,
+):
     await ws.accept()
 
     session = await db.get_session(session_id)
@@ -97,6 +126,12 @@ async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = Non
         next_turn_index += 1
         history.append({"speaker": "ai", "text_ja": opening_ja})
 
+        opening_hint_chips = (
+            _get_opening_hint_chips(unit_id, session["scenario_id"])
+            if guided_mode
+            else []
+        )
+
         await ws.send_json(
             {
                 "type": "opening_turn",
@@ -108,13 +143,16 @@ async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = Non
                     "accent_phrases": accent_phrases,
                     "audio_base64": audio_b64,
                     "audio_path": audio_rel,
+                    "hint_chips": opening_hint_chips,
                 },
             }
         )
 
     total_errors = 0
     user_turns_done = sum(1 for t in existing_turns if t["speaker"] == "user")
-    max_turns = int(spec.get("ai_persona", {}).get("max_turns", 6))
+    effective_max_turns = int(
+        max_turns if max_turns is not None else spec.get("ai_persona", {}).get("max_turns", 6)
+    )
 
     try:
         while True:
@@ -148,6 +186,8 @@ async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = Non
                     user_text_ja=user_text_ja,
                     recent_mistakes=mistake_hints,
                     provider=session_provider,
+                    guided_mode=guided_mode,
+                    unit_id=unit_id,
                 )
             except Exception as exc:
                 await ws.send_json({"type": "error", "message": f"LLM failed: {exc}"})
@@ -215,7 +255,7 @@ async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = Non
             # 5. Evaluate mastery gate if all objectives met or max turns reached
             objectives = spec.get("user_objectives", [])
             all_done = len(objectives) > 0 and len(tutor_out.completed_objectives) >= len(objectives)
-            session_complete = all_done or user_turns_done >= max_turns
+            session_complete = all_done or user_turns_done >= effective_max_turns
             newly_unlocked: list[str] = []
             passed_gate = False
             score = None
@@ -253,6 +293,7 @@ async def roleplay_ws(ws: WebSocket, session_id: str, provider: str | None = Non
                         "accent_phrases": ai_accent_phrases,
                         "audio_base64": ai_audio_b64,
                         "audio_path": ai_audio_rel,
+                        "hint_chips": [c.model_dump() for c in tutor_out.hint_chips],
                     },
                     "completed_objectives": tutor_out.completed_objectives,
                     "session_complete": session_complete,

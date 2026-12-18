@@ -32,9 +32,7 @@ async def init_db() -> None:
         await db.executescript(schema_sql)
         await db.commit()
 
-        cursor = await db.execute("SELECT COUNT(*) AS cnt FROM scenarios")
-        row = await cursor.fetchone()
-        if row and row["cnt"] == 0 and settings.seed_file_path.exists():
+        if settings.seed_file_path.exists():
             await _seed_scenarios_with_conn(db, settings.seed_file_path)
 
 
@@ -558,3 +556,110 @@ async def save_shadowing_cache(
             ),
         )
         await db.commit()
+
+
+# ---- Roadmap Progress ----
+
+async def sync_roadmap_progress(units: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Ensure every roadmap node has a row in user_progress and return progress by node_id."""
+    ordered_nodes: list[tuple[str, str]] = []
+    for unit in units:
+        for node in unit.get("nodes", []):
+            ordered_nodes.append((node["id"], unit["id"]))
+
+    async with get_db() as db:
+        cursor = await db.execute("SELECT * FROM user_progress")
+        existing = {r["node_id"]: dict(r) for r in await cursor.fetchall()}
+
+        inserted = False
+        for idx, (node_id, unit_id) in enumerate(ordered_nodes):
+            if node_id not in existing:
+                initial_status = "available" if idx == 0 else "locked"
+                await db.execute(
+                    """
+                    INSERT INTO user_progress (node_id, unit_id, status)
+                    VALUES (?, ?, ?)
+                    """,
+                    (node_id, unit_id, initial_status),
+                )
+                inserted = True
+
+        # Guarantee at least the first node is open if all are locked
+        if ordered_nodes:
+            cursor = await db.execute("SELECT * FROM user_progress")
+            existing = {r["node_id"]: dict(r) for r in await cursor.fetchall()}
+            has_open = any(
+                row["status"] in ("available", "completed") for row in existing.values()
+            )
+            if not has_open:
+                first_id = ordered_nodes[0][0]
+                await db.execute(
+                    "UPDATE user_progress SET status = 'available' WHERE node_id = ?",
+                    (first_id,),
+                )
+                inserted = True
+
+        if inserted:
+            await db.commit()
+            cursor = await db.execute("SELECT * FROM user_progress")
+            existing = {r["node_id"]: dict(r) for r in await cursor.fetchall()}
+
+    return existing
+
+
+async def complete_roadmap_node(
+    node_id: str,
+    unit_id: str,
+    next_node_id: str | None,
+    words_spoken: int = 0,
+) -> dict[str, Any]:
+    now = utc_now_iso()
+    newly_unlocked: str | None = None
+    async with get_db() as db:
+        await db.execute(
+            """
+            INSERT INTO user_progress (node_id, unit_id, status, completed_at, words_spoken)
+            VALUES (?, ?, 'completed', ?, ?)
+            ON CONFLICT(node_id) DO UPDATE SET
+                status = 'completed',
+                completed_at = COALESCE(user_progress.completed_at, excluded.completed_at),
+                words_spoken = user_progress.words_spoken + excluded.words_spoken
+            """,
+            (node_id, unit_id, now, max(0, int(words_spoken))),
+        )
+        if next_node_id:
+            cursor = await db.execute(
+                "SELECT status FROM user_progress WHERE node_id = ?",
+                (next_node_id,),
+            )
+            row = await cursor.fetchone()
+            if row and row["status"] == "locked":
+                await db.execute(
+                    "UPDATE user_progress SET status = 'available' WHERE node_id = ?",
+                    (next_node_id,),
+                )
+                newly_unlocked = next_node_id
+        await db.commit()
+
+        cursor = await db.execute(
+            "SELECT COALESCE(SUM(words_spoken), 0) AS total_words FROM user_progress"
+        )
+        total_row = await cursor.fetchone()
+        total_words = int(total_row["total_words"]) if total_row else 0
+
+    return {
+        "node_id": node_id,
+        "status": "completed",
+        "completed_at": now,
+        "newly_unlocked_node_id": newly_unlocked,
+        "total_words_spoken": total_words,
+    }
+
+
+async def upsert_roadmap_srs_card(payload: dict[str, Any]) -> dict[str, Any]:
+    """Idempotently seed a roadmap SRS card without overwriting user review history."""
+    card_id = payload["id"]
+    existing = await get_srs_card(card_id)
+    if existing:
+        return existing
+    return await create_srs_card(payload)

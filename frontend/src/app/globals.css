@@ -2,7 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 body {
-  background-color: #09090b;
-  color: #f4f4f5;
+  background-color: #FAF7F2;
+  color: #1E2421;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  touch-action: manipulation;
+}
+
+.font-jp {
+  font-family: var(--font-zen-maru), var(--font-jakarta), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -25,9 +25,10 @@ async def synthesize_shadowing(req: ShadowingRequest, request: Request):
     if cached:
         wav_path = settings.audio_cache_dir / cached["audio_path"]
         if wav_path.exists():
+            tokens = [nlp.enrich_token(dict(t)) for t in cached["tokens"]]
             return {
                 "text_ja": req.text_ja,
-                "tokens": cached["tokens"],
+                "tokens": tokens,
                 "accent_phrases": cached["accent_phrases"],
                 "audio_base64": base64.b64encode(wav_path.read_bytes()).decode("ascii"),
                 "cached": True,

@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "title": "Zen Path — Absolute Beginner (Stage 0 → Stage 1)",
+  "units": [
+    {
+      "id": "unit_0",
+      "order": 0,
+      "title": "First Sounds",
+      "subtitle": "Speak survival phrases on Day 1 with crisp Japanese vowels.",
+      "hiragana": ["あ", "い", "う", "え", "お"],
+      "hiragana_label": "Vowels (あ–お)",
+      "nodes": [
+        {
+          "id": "u0_vowels_intro",
+          "unit_id": "unit_0",
+          "type": "intro",
+          "title": "5 Pure Vowels",
+          "subtitle": "Tap to hearあ・い・う・え・お and try saying each cleanly.",
+          "estimated_minutes": 2,
+          "speaker_id": 13,
+          "speed_scale": 0.8,
+          "items": [
+            {
+              "ja": "あ",
+              "hira": "あ",
+              "romaji": "a",
+              "en": "\"ah\" as in father (relaxed jaw)",
+              "sound_note": "Short, crisp single beat. Don't glide into 'uh'.",
+              "syllables": ["あ"]
+            },
+            {
+              "ja": "い",
+              "hira": "い",
+              "romaji": "i",
+              "en": "\"ee\" as in meet (shorter)",
+              "sound_note": "Keep lips gently spread without exaggerating.",
+              "syllables": ["い"]
+            },
+            {
+              "ja": "う",
+              "hira": "う",
+              "romaji": "u",
+              "en": "\"oo\" as in soon, without rounding lips",
+              "sound_note": "Relax your lips flat—Japanese 'u' is unrounded.",
+              "syllables": ["う"]
+            },
+            {
+              "ja": "え",
+              "hira": "え",
+              "romaji": "e",
+              "en": "\"eh\" as in bet",
+              "sound_note": "Pure vowel—avoid turning it into 'ey' like in 'hey'.",
+              "syllables": ["え"]
+            },
+            {
+              "ja": "お",
+              "hira": "お",
+              "romaji": "o",
+              "en": "\"oh\" as in more (clean and round)",
+              "sound_note": "Hold one steady shape—don't trail off into 'ow'.",
+              "syllables": ["お"]
+            }
+          ]
+        },
+        {
+          "id": "u0_survival_intro",
+          "unit_id": "unit_0",
+          "type": "intro",
+          "title": "5 Survival Phrases",
+          "subtitle": "Your first real Japanese words for everyday politeness.",
+          "estimated_minutes": 3,
+          "speaker_id": 13,
+          "speed_scale": 0.8,
+          "items": [
+            {
+              "ja": "はい",
+              "hira": "はい",
+              "romaji": "hai",
+              "en": "Yes / I understand",
+              "sound_note": "Two crisp beats: ha-i. Used both for 'yes' and attentive 'uh-huh'.",
+              "syllables": ["は", "い"]
+            },
+            {
+              "ja": "いいえ",
+              "hira": "いいえ",
+              "romaji": "iie",
+              "en": "No / Not at all",
+              "sound_note": "Hold 'i' for two beats (i-i-e) before moving to 'e'.",
+              "syllables": ["い", "い", "え"]
+            },
+            {
+              "ja": "すみません",
+              "hira": "すみません",
+              "romaji": "sumimasen",
+              "en": "Excuse me / Sorry / Thank you",
+              "sound_note": "5 even beats: su-mi-ma-se-n. The Swiss-army knife of polite Japanese.",
+              "syllables": ["す", "み", "ま", "せ", "ん"]
+            },
+            {
+              "ja": "ありがとうございます",
+              "hira": "ありがとうございます",
+              "romaji": "arigatou gozaimasu",
+              "en": "Thank you very much",
+              "sound_note": "Final 'u' in gozaimasu is softly whispered ('gozaimas').",
+              "syllables": ["あ", "り", "が", "と", "う", "ご", "ざ", "い", "ま", "す"]
+            },
+            {
+              "ja": "おねがいします",
+              "hira": "おねがいします",
+              "romaji": "onegaishimasu",
+              "en": "Please (when requesting something)",
+              "sound_note": "Say this when handing over an item or making any polite request.",
+              "syllables": ["お", "ね", "が", "い", "し", "ま", "す"]
+            }
+          ]
+        },
+        {
+          "id": "u0_survival_shadowing",
+          "unit_id": "unit_0",
+          "type": "shadowing",
+          "title": "0.8x Survival Shadowing",
+          "subtitle": "Echo each survival phrase at a gentle 0.8x pace.",
+          "estimated_minutes": 3,
+          "speaker_id": 13,
+          "speed_scale": 0.8,
+          "lines": [
+            {
+              "ja": "はい、おねがいします。",
+              "en": "Yes, please.",
+              "focus": "Clean pause on the comma; whisper the final 'su'."
+            },
+            {
+              "ja": "いいえ、だいじょうぶです。",
+              "en": "No, I'm okay.",
+              "focus": "Hold the double 'i-i' cleanly in いいえ."
+            },
+            {
+              "ja": "すみません、おねがいします。",
+              "en": "Excuse me, please.",
+              "focus": "Keep every mora even: su-mi-ma-se-n."
+            },
+            {
+              "ja": "ありがとうございます。",
+              "en": "Thank you very much.",
+              "focus": "Stretch 'tou' gently as two beats (to-o)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_1",
+      "order": 1,
+      "title": "Greetings & Politeness",
+      "subtitle": "Meet people naturally with polite greetings and '[Name] desu'.",
+      "hiragana": ["か", "き", "く", "け", "こ", "さ", "し", "す", "せ", "そ"],
+      "hiragana_label": "K & S rows (か–そ)",
+      "nodes": [
+        {
+          "id": "u1_greetings_srs",
+          "unit_id": "unit_1",
+          "type": "srs",
+          "title": "Greeting Recall Cards",
+          "subtitle": "Lock in 5 essential greetings before speaking live.",
+          "estimated_minutes": 2,
+          "seed_cards": [
+            {
+              "id": "roadmap_u1_ohayou",
+              "target_word": "おはようございます",
+              "reading_hira": "おはようございます",
+              "meaning_en": "Good morning (polite)",
+              "sentence_ja": "おはようございます。",
+              "sentence_en": "Good morning.",
+              "pitch_pattern": "6"
+            },
+            {
+              "id": "roadmap_u1_konnichiwa",
+              "target_word": "こんにちは",
+              "reading_hira": "こんにちは",
+              "meaning_en": "Hello / Good afternoon",
+              "sentence_ja": "こんにちは、げんきですか。",
+              "sentence_en": "Hello, how are you?",
+              "pitch_pattern": "5"
+            },
+            {
+              "id": "roadmap_u1_hajimemashite",
+              "target_word": "はじめまして",
+              "reading_hira": "はじめまして",
+              "meaning_en": "Nice to meet you (first time)",
+              "sentence_ja": "はじめまして。",
+              "sentence_en": "Nice to meet you.",
+              "pitch_pattern": "4"
+            },
+            {
+              "id": "roadmap_u1_desu",
+              "target_word": "〜です",
+              "reading_hira": "です",
+              "meaning_en": "am / is / are (polite)",
+              "sentence_ja": "わたしはアレックスです。",
+              "sentence_en": "I am Alex.",
+              "pitch_pattern": "1"
+            },
+            {
+              "id": "roadmap_u1_yoroshiku",
+              "target_word": "よろしくおねがいします",
+              "reading_hira": "よろしくおねがいします",
+              "meaning_en": "Pleased to meet you / Best regards",
+              "sentence_ja": "よろしくおねがいします。",
+              "sentence_en": "Pleased to meet you.",
+              "pitch_pattern": "0"
+            }
+          ]
+        },
+        {
+          "id": "u1_greetings_shadowing",
+          "unit_id": "unit_1",
+          "type": "shadowing",
+          "title": "Greeting Rhythm Shadowing",
+          "subtitle": "Practice smooth transitions at 0.85x speed.",
+          "estimated_minutes": 3,
+          "speaker_id": 2,
+          "speed_scale": 0.85,
+          "lines": [
+            {
+              "ja": "おはようございます。きょうもよろしくおねがいします。",
+              "en": "Good morning. Nice working with you today too.",
+              "focus": "Keep おはようございます smooth without English stress."
+            },
+            {
+              "ja": "はじめまして。わたしはアマンです。",
+              "en": "Nice to meet you. I am Aman.",
+              "focus": "Topic particle は is pronounced 'wa'."
+            },
+            {
+              "ja": "こんにちは。おげんきですか。",
+              "en": "Hello. How are you?",
+              "focus": "Voice rises lightly on か at the end of questions."
+            }
+          ]
+        },
+        {
+          "id": "u1_greetings_roleplay",
+          "unit_id": "unit_1",
+          "type": "roleplay",
+          "title": "First Hello (2-Turn Roleplay)",
+          "subtitle": "Say hello and introduce your name with guided reply chips.",
+          "estimated_minutes": 3,
+          "scenario_id": "u1_greetings_intro",
+          "guided_mode": true,
+          "max_turns": 2,
+          "hints_hidden_by_default": false,
+          "opening_hint_chips": [
+            {
+              "jp": "こんにちは！わたしは[なまえ]です。",
+              "romaji": "Konnichiwa! Watashi wa [name] desu.",
+              "en": "Hello! I am [name]."
+            },
+            {
+              "jp": "はじめまして、[なまえ]です。よろしくおねがいします。",
+              "romaji": "Hajimemashite, [name] desu. Yoroshiku onegaishimasu.",
+              "en": "Nice to meet you, I'm [name]. Pleased to meet you."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_2",
+      "order": 2,
+      "title": "Pointing & Ordering",
+      "subtitle": "Order drinks and items effortlessly using 'Kore / Sore o kudasai'.",
+      "hiragana": ["た", "ち", "つ", "て", "と", "な", "に", "ぬ", "ね", "の"],
+      "hiragana_label": "T & N rows (た–の)",
+      "nodes": [
+        {
+          "id": "u2_ordering_srs",
+          "unit_id": "unit_2",
+          "type": "srs",
+          "title": "Ordering Essentials SRS",
+          "subtitle": "Master 'this', 'that', and 'please give me'.",
+          "estimated_minutes": 2,
+          "seed_cards": [
+            {
+              "id": "roadmap_u2_kore",
+              "target_word": "これ",
+              "reading_hira": "これ",
+              "meaning_en": "this one (near me)",
+              "sentence_ja": "これをください。",
+              "sentence_en": "This one, please.",
+              "pitch_pattern": "0"
+            },
+            {
+              "id": "roadmap_u2_sore",
+              "target_word": "それ",
+              "reading_hira": "それ",
+              "meaning_en": "that one (near you)",
+              "sentence_ja": "それをひとつください。",
+              "sentence_en": "One of that, please.",
+              "pitch_pattern": "0"
+            },
+            {
+              "id": "roadmap_u2_kudasai",
+              "target_word": "〜をください",
+              "reading_hira": "をください",
+              "meaning_en": "please give me ~",
+              "sentence_ja": "コーヒーをください。",
+              "sentence_en": "Coffee, please.",
+              "pitch_pattern": "3"
+            },
+            {
+              "id": "roadmap_u2_mizu",
+              "target_word": "みず",
+              "reading_hira": "みず",
+              "meaning_en": "water",
+              "sentence_ja": "おみずをください。",
+              "sentence_en": "Water, please.",
+              "pitch_pattern": "0"
+            },
+            {
+              "id": "roadmap_u2_hitotsu",
+              "target_word": "ひとつ",
+              "reading_hira": "ひとつ",
+              "meaning_en": "one (item)",
+              "sentence_ja": "これをひとつおねがいします。",
+              "sentence_en": "One of this, please.",
+              "pitch_pattern": "2"
+            }
+          ]
+        },
+        {
+          "id": "u2_ordering_shadowing",
+          "unit_id": "unit_2",
+          "type": "shadowing",
+          "title": "Café & Konbini Shadowing",
+          "subtitle": "Practice pointing and ordering phrases at 0.85x.",
+          "estimated_minutes": 3,
+          "speaker_id": 8,
+          "speed_scale": 0.85,
+          "lines": [
+            {
+              "ja": "すみません、これをひとつください。",
+              "en": "Excuse me, one of this please.",
+              "focus": "Particle を is pronounced cleanly as 'o'."
+            },
+            {
+              "ja": "ホットコーヒーをおねがいします。",
+              "en": "Hot coffee, please.",
+              "focus": "Hold small っ in ホット for one full beat."
+            },
+            {
+              "ja": "ふくろはいりません。ありがとうございます。",
+              "en": "No bag needed. Thank you.",
+              "focus": "High-frequency konbini phrase."
+            }
+          ]
+        },
+        {
+          "id": "u2_ordering_roleplay",
+          "unit_id": "unit_2",
+          "type": "roleplay",
+          "title": "Konbini & Café Counter (3-Turn)",
+          "subtitle": "Order a drink at the counter using Kore / Sore o kudasai.",
+          "estimated_minutes": 4,
+          "scenario_id": "s1_konbini_cafe",
+          "guided_mode": true,
+          "max_turns": 3,
+          "hints_hidden_by_default": false,
+          "opening_hint_chips": [
+            {
+              "jp": "すみません、コーヒーをひとつください。",
+              "romaji": "Sumimasen, koohii o hitotsu kudasai.",
+              "en": "Excuse me, one coffee please."
+            },
+            {
+              "jp": "これをください。",
+              "romaji": "Kore o kudasai.",
+              "en": "This one, please."
+            },
+            {
+              "jp": "おみずをおねがいします。",
+              "romaji": "Omizu o onegaishimasu.",
+              "en": "Water, please."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_3",
+      "order": 3,
+      "title": "Asking & Confirming",
+      "subtitle": "Ask 'What is this?', 'How much?', and 'Where is...?' with confidence.",
+      "hiragana": ["は", "ひ", "ふ", "へ", "ほ", "ま", "み", "む", "め", "も"],
+      "hiragana_label": "H & M rows (は–も)",
+      "nodes": [
+        {
+          "id": "u3_asking_srs",
+          "unit_id": "unit_3",
+          "type": "srs",
+          "title": "Question Words SRS",
+          "subtitle": "What, how much, and where—the core survival questions.",
+          "estimated_minutes": 2,
+          "seed_cards": [
+            {
+              "id": "roadmap_u3_nan",
+              "target_word": "なんですか",
+              "reading_hira": "なんですか",
+              "meaning_en": "what is it?",
+              "sentence_ja": "これはなんですか。",
+              "sentence_en": "What is this?",
+              "pitch_pattern": "1"
+            },
+            {
+              "id": "roadmap_u3_ikura",
+              "target_word": "いくらですか",
+              "reading_hira": "いくらですか",
+              "meaning_en": "how much is it?",
+              "sentence_ja": "すみません、これはいくらですか。",
+              "sentence_en": "Excuse me, how much is this?",
+              "pitch_pattern": "1"
+            },
+            {
+              "id": "roadmap_u3_doko",
+              "target_word": "どこですか",
+              "reading_hira": "どこですか",
+              "meaning_en": "where is it?",
+              "sentence_ja": "トイレはどこですか。",
+              "sentence_en": "Where is the restroom?",
+              "pitch_pattern": "1"
+            },
+            {
+              "id": "roadmap_u3_toire",
+              "target_word": "トイレ",
+              "reading_hira": "トイレ",
+              "meaning_en": "restroom / toilet",
+              "sentence_ja": "すみません、トイレはどこですか。",
+              "sentence_en": "Excuse me, where is the restroom?",
+              "pitch_pattern": "1"
+            },
+            {
+              "id": "roadmap_u3_wakarimasen",
+              "target_word": "わかりません",
+              "reading_hira": "わかりません",
+              "meaning_en": "I don't understand",
+              "sentence_ja": "すみません、わかりません。",
+              "sentence_en": "Sorry, I don't understand.",
+              "pitch_pattern": "5"
+            }
+          ]
+        },
+        {
+          "id": "u3_asking_shadowing",
+          "unit_id": "unit_3",
+          "type": "shadowing",
+          "title": "Asking Around Shadowing",
+          "subtitle": "Practice natural question intonation at 0.9x speed.",
+          "estimated_minutes": 3,
+          "speaker_id": 2,
+          "speed_scale": 0.9,
+          "lines": [
+            {
+              "ja": "すみません、これはなんですか。",
+              "en": "Excuse me, what is this?",
+              "focus": "は is 'wa'; pitch rises on か."
+            },
+            {
+              "ja": "あのう、これはいくらですか。",
+              "en": "Um, how much is this?",
+              "focus": "あのう softens your approach when asking staff."
+            },
+            {
+              "ja": "すみません、えきはどこですか。",
+              "en": "Excuse me, where is the station?",
+              "focus": "Clean drop on ど-こ."
+            }
+          ]
+        },
+        {
+          "id": "u3_asking_roleplay",
+          "unit_id": "unit_3",
+          "type": "roleplay",
+          "title": "Shop Questions (4-Turn)",
+          "subtitle": "Ask what an item is, check the price, and ask where the exit is. Hints are hidden—tap if needed.",
+          "estimated_minutes": 4,
+          "scenario_id": "u3_shopping_ask",
+          "guided_mode": true,
+          "max_turns": 4,
+          "hints_hidden_by_default": true,
+          "opening_hint_chips": [
+            {
+              "jp": "すみません、これはなんですか。",
+              "romaji": "Sumimasen, kore wa nan desu ka.",
+              "en": "Excuse me, what is this?"
+            },
+            {
+              "jp": "これはいくらですか。",
+              "romaji": "Kore wa ikura desu ka.",
+              "en": "How much is this?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit_4",
+      "order": 4,
+      "title": "Daily Actions",
+      "subtitle": "Put all Hiragana together with polite ~masu / ~masen action verbs.",
+      "hiragana": ["や", "ゆ", "よ", "ら", "り", "る", "れ", "ろ", "わ", "を", "ん"],
+      "hiragana_label": "Y, R, W, N (や–ん)",
+      "nodes": [
+        {
+          "id": "u4_actions_srs",
+          "unit_id": "unit_4",
+          "type": "srs",
+          "title": "Full Hiragana Action SRS",
+          "subtitle": "5 everyday verbs in polite ~masu / ~masen form.",
+          "estimated_minutes": 3,
+          "seed_cards": [
+            {
+              "id": "roadmap_u4_tabemasu",
+              "target_word": "たべます",
+              "reading_hira": "たべます",
+              "meaning_en": "eat / will eat",
+              "sentence_ja": "あさごはんをたべます。",
+              "sentence_en": "I eat breakfast.",
+              "pitch_pattern": "3"
+            },
+            {
+              "id": "roadmap_u4_nomimasu",
+              "target_word": "のみます",
+              "reading_hira": "のみます",
+              "meaning_en": "drink / will drink",
+              "sentence_ja": "おちゃをのみます。",
+              "sentence_en": "I drink tea.",
+              "pitch_pattern": "3"
+            },
+            {
+              "id": "roadmap_u4_ikimasu",
+              "target_word": "いきます",
+              "reading_hira": "いきます",
+              "meaning_en": "go / will go",
+              "sentence_ja": "えきへいきます。",
+              "sentence_en": "I go to the station.",
+              "pitch_pattern": "3"
+            },
+            {
+              "id": "roadmap_u4_shimasu",
+              "target_word": "します",
+              "reading_hira": "します",
+              "meaning_en": "do / play",
+              "sentence_ja": "にほんごをべんきょうします。",
+              "sentence_en": "I study Japanese.",
+              "pitch_pattern": "2"
+            },
+            {
+              "id": "roadmap_u4_masen",
+              "target_word": "〜ません",
+              "reading_hira": "ません",
+              "meaning_en": "do not ~ (polite negative)",
+              "sentence_ja": "おさけはのみません。",
+              "sentence_en": "I don't drink alcohol.",
+              "pitch_pattern": "2"
+            }
+          ]
+        },
+        {
+          "id": "u4_actions_shadowing",
+          "unit_id": "unit_4",
+          "type": "shadowing",
+          "title": "Natural-Speed Daily Shadowing",
+          "subtitle": "Speak full ~masu / ~masen sentences at natural 1.0x speed.",
+          "estimated_minutes": 3,
+          "speaker_id": 13,
+          "speed_scale": 1.0,
+          "lines": [
+            {
+              "ja": "まいあさ、コーヒーをのみます。",
+              "en": "Every morning, I drink coffee.",
+              "focus": "Natural 1.0x rhythm across the whole sentence."
+            },
+            {
+              "ja": "きょうは、レストランへいきません。",
+              "en": "Today, I'm not going to the restaurant.",
+              "focus": "Direction particle へ is pronounced 'e'."
+            },
+            {
+              "ja": "これから、おいしいパンをたべます。",
+              "en": "Now, I'm going to eat delicious bread.",
+              "focus": "Clear ~masu ending."
+            }
+          ]
+        },
+        {
+          "id": "u4_actions_roleplay",
+          "unit_id": "unit_4",
+          "type": "roleplay",
+          "title": "Daily Plans Chat (Semi-Open)",
+          "subtitle": "Combine everything from Units 0–4 to talk about what you eat, drink, and do.",
+          "estimated_minutes": 4,
+          "scenario_id": "u4_daily_actions",
+          "guided_mode": true,
+          "max_turns": 4,
+          "hints_hidden_by_default": true,
+          "opening_hint_chips": [
+            {
+              "jp": "はい、コーヒーをのみます。",
+              "romaji": "Hai, koohii o nomimasu.",
+              "en": "Yes, I drink coffee."
+            },
+            {
+              "jp": "いいえ、のみません。おちゃをのみます。",
+              "romaji": "Iie, nomimasen. Ocha o nomimasu.",
+              "en": "No, I don't. I drink tea."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

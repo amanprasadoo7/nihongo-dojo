@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     database_path: Path = REPO_ROOT / "data" / "nihongo_dojo.db"
     audio_cache_dir: Path = REPO_ROOT / "data" / "audio_cache"
     seed_file_path: Path = REPO_ROOT / "data" / "scenarios" / "stage_0_1_seed.json"
+    roadmap_file_path: Path = REPO_ROOT / "data" / "scenarios" / "roadmap.json"
 
     # ASR: kotoba-whisper-v2.0-faster (CTranslate2)
     asr_model_id: str = "kotoba-tech/kotoba-whisper-v2.0-faster"

@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import roleplay, scenarios, shadowing, srs
+from app.api import roadmap, roleplay, scenarios, shadowing, srs
 from app.config import settings
 from app.db.database import init_db
 from app.services.asr import KotobaASR
@@ -34,6 +34,7 @@ app.add_middleware(
 )
 
 app.include_router(scenarios.router)
+app.include_router(roadmap.router)
 app.include_router(shadowing.router)
 app.include_router(srs.router)
 app.include_router(roleplay.router)

@@ -1,23 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { Volume2 } from "lucide-react";
+import { TactileButton, type TactileVariant } from "@/components/TactileButton";
 import { api } from "@/lib/api";
 import { type Grade, previewRatings, Rating, submitReviewToDb } from "@/lib/fsrs";
 import { SrsCardRecord } from "@/types/dojo";
 
-const RATING_LABELS: Record<number, { label: string; cls: string }> = {
-  [Rating.Again]: { label: "Again", cls: "bg-rose-700 hover:bg-rose-600" },
-  [Rating.Hard]: { label: "Hard", cls: "bg-amber-700 hover:bg-amber-600" },
-  [Rating.Good]: { label: "Good", cls: "bg-emerald-700 hover:bg-emerald-600" },
-  [Rating.Easy]: { label: "Easy", cls: "bg-sky-700 hover:bg-sky-600" },
+const RATING_LABELS: Record<
+  number,
+  { label: string; variant: TactileVariant; dir: -1 | 1 }
+> = {
+  [Rating.Again]: { label: "Again", variant: "vermilion", dir: -1 },
+  [Rating.Hard]: { label: "Hard", variant: "secondary", dir: 1 },
+  [Rating.Good]: { label: "Good", variant: "primary", dir: 1 },
+  [Rating.Easy]: { label: "Easy", variant: "secondary", dir: 1 },
 };
 
 export default function ReviewPage() {
   const [due, setDue] = useState<SrsCardRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [revealed, setRevealed] = useState(false);
-  const [previews, setPreviews] = useState<Array<{ grade: number; dueText: string }>>([]);
+  const [exitDir, setExitDir] = useState<-1 | 1>(1);
+  const [previews, setPreviews] = useState<
+    Array<{ grade: number; dueText: string }>
+  >([]);
 
   const refreshDue = async () => {
     setLoading(true);
@@ -36,11 +44,15 @@ export default function ReviewPage() {
 
   useEffect(() => {
     if (!current || !revealed) return;
-    previewRatings(current).then(setPreviews).catch(() => setPreviews([]));
+    previewRatings(current)
+      .then(setPreviews)
+      .catch(() => setPreviews([]));
   }, [current, revealed]);
 
   const handleRate = async (grade: Grade) => {
     if (!current) return;
+    const meta = RATING_LABELS[grade];
+    setExitDir(meta?.dir ?? 1);
     await submitReviewToDb(current, grade);
     setRevealed(false);
     setPreviews([]);
@@ -48,79 +60,155 @@ export default function ReviewPage() {
   };
 
   if (loading) {
-    return <main className="mx-auto max-w-xl p-6 text-sm text-zinc-400">Loading due cards...</main>;
+    return (
+      <main className="mx-auto max-w-xl px-4 py-10 text-sm text-[#6A706C]">
+        Loading due cards...
+      </main>
+    );
   }
 
   if (!current) {
     return (
-      <main className="mx-auto max-w-xl p-6 text-center text-zinc-300 space-y-2">
-        <h1 className="text-xl font-semibold">All caught up</h1>
-        <p className="text-sm text-zinc-400">
-          Click any Japanese word during Shadowing or Roleplay to mine it into your SQLite FSRS-7 queue.
-        </p>
+      <main className="mx-auto max-w-xl px-4 py-12 text-center space-y-3">
+        <div className="rounded-3xl border border-[#E6DFD3] bg-white p-8 space-y-2">
+          <h1 className="font-jp text-xl font-bold text-[#1E2421]">
+            All caught up
+          </h1>
+          <p className="text-sm text-[#6A706C]">
+            Tap any Japanese word during Shadowing or Roleplay to mine it into
+            your SQLite FSRS-7 deck.
+          </p>
+        </div>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-xl p-6 space-y-6">
-      <div className="flex justify-between text-xs text-zinc-400">
-        <span>FSRS-7 Speaking Review (SQLite Synced)</span>
-        <span>{due.length} due</span>
+    <main className="mx-auto max-w-xl px-4 py-8 space-y-5">
+      <div className="flex items-center justify-between text-xs font-medium text-[#6A706C]">
+        <span>FSRS-7 Speaking Review</span>
+        <span className="rounded-full border border-[#E6DFD3] bg-white px-2.5 py-0.5 text-[#1E2421] tabular-nums">
+          {due.length} due
+        </span>
       </div>
 
-      <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-6 space-y-4">
-        <div className="text-xs uppercase text-amber-400">Say aloud before flipping</div>
-        <div className="text-2xl font-bold">{current.target_word}</div>
-        <p className="text-sm text-zinc-400">{current.sentence_en}</p>
-
-        {!revealed ? (
-          <button
-            onClick={() => setRevealed(true)}
-            className="w-full rounded-lg bg-zinc-800 py-3 text-sm font-medium hover:bg-zinc-700"
+      <AnimatePresence mode="wait" custom={exitDir}>
+        <motion.div
+          key={current.id}
+          custom={exitDir}
+          initial={{ opacity: 0, x: 32, scale: 0.98 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          exit={{ opacity: 0, x: exitDir * 220, scale: 0.96 }}
+          transition={{ type: "spring", stiffness: 320, damping: 26 }}
+          whileHover={!revealed ? { y: -2 } : undefined}
+          className="[perspective:1100px]"
+        >
+          <motion.div
+            animate={{ rotateY: revealed ? 180 : 0 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            style={{ transformStyle: "preserve-3d" }}
+            className="relative min-h-[300px] w-full"
           >
-            Show Answer & Pitch
-          </button>
-        ) : (
-          <div className="space-y-4 border-t border-zinc-800 pt-4">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <div className="text-lg text-emerald-300">{current.sentence_ja}</div>
-                <div className="text-xs text-zinc-400 mt-1">
-                  Reading: {current.reading_hira || "—"} · Pitch type: {current.pitch_pattern ?? "—"}
-                </div>
+            {/* Front Face */}
+            <div
+              style={{ backfaceVisibility: "hidden" }}
+              className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-[#E6DFD3] bg-white p-7"
+            >
+              <div className="text-xs font-semibold text-[#C9543F]">
+                Say aloud before flipping
               </div>
-              {current.audio_base64 && (
-                <button
-                  onClick={() =>
-                    new Audio(`data:audio/wav;base64,${current.audio_base64}`).play()
+
+              <div className="space-y-2 text-center py-4">
+                <div className="font-jp text-3xl font-bold text-[#1E2421]">
+                  {current.target_word}
+                </div>
+                {current.meaning_en && (
+                  <p className="text-sm font-medium text-[#3E7B5A]">
+                    {current.meaning_en}
+                  </p>
+                )}
+                <p className="text-sm text-[#6A706C]">{current.sentence_en}</p>
+              </div>
+
+              <TactileButton
+                variant="primary"
+                size="lg"
+                className="w-full"
+                onClick={() => {
+                  setRevealed(true);
+                  if (current.audio_base64) {
+                    new Audio(`data:audio/wav;base64,${current.audio_base64}`)
+                      .play()
+                      .catch(() => {});
                   }
-                  className="shrink-0 rounded-full bg-zinc-800 p-2.5 hover:bg-zinc-700"
-                >
-                  <Volume2 className="w-4 h-4" />
-                </button>
-              )}
+                }}
+              >
+                Show Answer & Pitch
+              </TactileButton>
             </div>
 
-            <div className="grid grid-cols-4 gap-2">
-              {previews.map(({ grade, dueText }) => {
-                const meta = RATING_LABELS[grade];
-                if (!meta) return null;
-                return (
-                  <button
-                    key={grade}
-                    onClick={() => handleRate(grade as Grade)}
-                    className={`rounded-lg py-2 text-xs font-medium text-white ${meta.cls}`}
+            {/* Back Face */}
+            <div
+              style={{
+                backfaceVisibility: "hidden",
+                transform: "rotateY(180deg)",
+              }}
+              className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-[#E6DFD3] bg-white p-7"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <div className="font-jp text-xl font-bold text-[#1E2421]">
+                    {current.sentence_ja}
+                  </div>
+                  <div className="text-xs text-[#6A706C]">
+                    Reading: {current.reading_hira || "—"} · Pitch type:{" "}
+                    {current.pitch_pattern ?? "—"}
+                  </div>
+                  <p className="text-sm text-[#6A706C] pt-1">
+                    {current.sentence_en}
+                  </p>
+                </div>
+
+                {current.audio_base64 && (
+                  <TactileButton
+                    variant="secondary"
+                    size="sm"
+                    aria-label="Play audio"
+                    onClick={() =>
+                      new Audio(`data:audio/wav;base64,${current.audio_base64}`)
+                        .play()
+                        .catch(() => {})
+                    }
                   >
-                    <div>{meta.label}</div>
-                    <div className="opacity-75">{dueText}</div>
-                  </button>
-                );
-              })}
+                    <Volume2 className="h-4 w-4 text-[#3E7B5A]" />
+                  </TactileButton>
+                )}
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 pt-4">
+                {previews.map(({ grade, dueText }) => {
+                  const meta = RATING_LABELS[grade];
+                  if (!meta) return null;
+                  return (
+                    <TactileButton
+                      key={grade}
+                      variant={meta.variant}
+                      size="sm"
+                      onClick={() => handleRate(grade as Grade)}
+                      className="flex-col py-2 h-auto"
+                    >
+                      <span>{meta.label}</span>
+                      <span className="text-[10px] opacity-80 font-normal">
+                        {dueText}
+                      </span>
+                    </TactileButton>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
-      </div>
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
     </main>
   );
 }

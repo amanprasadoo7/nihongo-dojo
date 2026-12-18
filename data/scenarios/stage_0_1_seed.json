@@ -864,5 +864,151 @@
         "focus": "予定を入れる (add to calendar) + soft particle ね."
       }
     ]
+  },
+  {
+    "id": "u1_greetings_intro",
+    "stage": 0,
+    "jlpt_level": "Pre-N5",
+    "category": "foundation",
+    "title": "Unit 1: Greetings & First Introduction",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 2,
+    "is_unlocked": 1,
+    "unlock_requires": [],
+    "ai_persona": {
+      "role": "Friendly Neighbor (Metan-san)",
+      "speaking_style": "Speaks very slowly and gently using only absolute-beginner greetings and simple [Name] desu sentences.",
+      "max_turns": 2,
+      "opening_line_ja": "こんにちは！はじめまして、めたんです。おなまえは？",
+      "opening_line_en": "Hello! Nice to meet you, I'm Metan. What is your name?"
+    },
+    "user_objectives": [
+      "Greet politely",
+      "Introduce your name with 〜です"
+    ],
+    "target_grammar": [
+      "はじめまして",
+      "〜です",
+      "よろしくおねがいします"
+    ],
+    "key_vocab": [
+      "こんにちは",
+      "はじめまして",
+      "わたし",
+      "です",
+      "よろしくおねがいします"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.2,
+      "tense_and_conjugation": 0.2,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.4
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "こんにちは。はじめまして。",
+        "en": "Hello. Nice to meet you.",
+        "focus": "Polite greeting."
+      }
+    ]
+  },
+  {
+    "id": "u3_shopping_ask",
+    "stage": 1,
+    "jlpt_level": "Pre-N5",
+    "category": "survival",
+    "title": "Unit 3: Asking What, How Much & Where",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 2,
+    "is_unlocked": 1,
+    "unlock_requires": [],
+    "ai_persona": {
+      "role": "Station Shop Clerk (Metan-san)",
+      "speaking_style": "Helpful shop staff using only short beginner Japanese (なんですか, いくらですか, どこですか).",
+      "max_turns": 4,
+      "opening_line_ja": "いらっしゃいませ！なにかおさがしですか。",
+      "opening_line_en": "Welcome! Are you looking for something?"
+    },
+    "user_objectives": [
+      "Ask what an item is (これはなんですか)",
+      "Ask how much it costs (いくらですか)",
+      "Ask where something is (どこですか)"
+    ],
+    "target_grammar": [
+      "これはなんですか",
+      "いくらですか",
+      "〜はどこですか"
+    ],
+    "key_vocab": [
+      "これ",
+      "それ",
+      "なんですか",
+      "いくらですか",
+      "どこですか",
+      "トイレ",
+      "おちゃ"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.25,
+      "tense_and_conjugation": 0.15,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.4
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "すみません、これはいくらですか。",
+        "en": "Excuse me, how much is this?",
+        "focus": "Polite price inquiry."
+      }
+    ]
+  },
+  {
+    "id": "u4_daily_actions",
+    "stage": 1,
+    "jlpt_level": "Pre-N5",
+    "category": "survival",
+    "title": "Unit 4: Daily Actions (~masu / ~masen)",
+    "register_target": "polite_desu_masu",
+    "voicevox_speaker_id": 13,
+    "is_unlocked": 1,
+    "unlock_requires": [],
+    "ai_persona": {
+      "role": "Café Friend (Sato-san)",
+      "speaking_style": "Warm friend using polite ~masu / ~masen sentences limited to Unit 0–4 vocabulary.",
+      "max_turns": 4,
+      "opening_line_ja": "おはようございます！まいあさ、コーヒーをのみますか。",
+      "opening_line_en": "Good morning! Do you drink coffee every morning?"
+    },
+    "user_objectives": [
+      "Answer using a ~masu or ~masen verb",
+      "Mention something you eat, drink, or do"
+    ],
+    "target_grammar": [
+      "〜をのみます",
+      "〜をたべます",
+      "〜ません"
+    ],
+    "key_vocab": [
+      "コーヒー",
+      "おちゃ",
+      "みず",
+      "パン",
+      "たべます",
+      "のみます",
+      "いきます"
+    ],
+    "grading_rubric": {
+      "particle_accuracy": 0.25,
+      "tense_and_conjugation": 0.25,
+      "register_appropriateness": 0.2,
+      "task_completion": 0.3
+    },
+    "shadowing_seed_lines": [
+      {
+        "ja": "まいあさ、コーヒーをのみます。",
+        "en": "Every morning, I drink coffee.",
+        "focus": "Polite habitual action."
+      }
+    ]
   }
 ]

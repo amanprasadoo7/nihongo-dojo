@@ -35,6 +35,12 @@ class GrammarCorrection(BaseModel):
     explanation_en: str
 
 
+class HintChip(BaseModel):
+    jp: str = Field(description="Short beginner Japanese reply phrase")
+    romaji: str = Field(description="Hepburn romaji reading of jp")
+    en: str = Field(description="Natural English meaning of jp")
+
+
 class RoleplayTurnOutput(BaseModel):
     reply_ja: str = Field(
         description="Natural in-character Japanese reply matching scenario JLPT level and register"
@@ -49,8 +55,12 @@ class RoleplayTurnOutput(BaseModel):
         default_factory=list,
         description="Exact strings from user_objectives satisfied so far in this conversation",
     )
+    hint_chips: list[HintChip] = Field(
+        default_factory=list,
+        description="2-3 short suggested reply options for the learner's next turn when guided_mode is enabled",
+    )
 
-    @field_validator("corrections", "completed_objectives", mode="before")
+    @field_validator("corrections", "completed_objectives", "hint_chips", mode="before")
     @classmethod
     def _coerce_null_list(cls, value):
         return [] if value is None else value
@@ -61,6 +71,15 @@ class RoleplayTurnOutput(BaseModel):
         if isinstance(value, str) and not value.strip():
             return None
         return value
+
+
+_UNIT_VOCAB_CONSTRAINTS: dict[str, str] = {
+    "unit_0": "Unit 0 survival phrases only: はい, いいえ, すみません, ありがとうございます, おねがいします.",
+    "unit_1": "Unit 0–1 only: greetings (おはようございます, こんにちは, はじめまして, よろしくおねがいします) and [Name] です / わたしは〜です.",
+    "unit_2": "Unit 0–2 only: greetings plus pointing & ordering (これ, それ, ください, ひとつ, コーヒー, おちゃ, みず, おねがいします).",
+    "unit_3": "Unit 0–3 only: Units 0–2 plus simple questions (これはなんですか, いくらですか, どこですか, トイレ, わかりません).",
+    "unit_4": "Unit 0–4 only: Units 0–3 plus basic polite verbs (たべます, のみます, いきます, します, 〜ません, まいあさ, きょう).",
+}
 
 
 class TutorLLM:
@@ -117,8 +136,22 @@ class TutorLLM:
         history: list[dict],
         user_text_ja: str,
         recent_mistakes: list[str],
+        guided_mode: bool = False,
+        unit_id: str | None = None,
     ) -> tuple[str, str]:
         mistakes_block = "\n".join(f"- {m}" for m in recent_mistakes) or "None yet."
+        guided_block = ""
+        if guided_mode:
+            vocab_scope = _UNIT_VOCAB_CONSTRAINTS.get(
+                unit_id or "",
+                "Absolute beginner Pre-N5 vocabulary and polite です/ます forms only.",
+            )
+            guided_block = f"""
+Guided Absolute-Beginner Guardrails (ACTIVE):
+- Vocabulary ceiling ({unit_id or 'beginner'}): {vocab_scope}
+- Respond in EXACTLY 1 short, gentle beginner Japanese sentence using hiragana/katakana (avoid hard kanji) strictly within that vocabulary ceiling.
+- Populate hint_chips with 2 to 3 suggested next replies ({{jp, romaji, en}}) tailored for an absolute beginner responding to your reply_ja."""
+
         system_instruction = f"""You are roleplaying in Japanese as: {scenario['ai_persona']['role']}.
 Style: {scenario['ai_persona']['speaking_style']}.
 Target JLPT level: {scenario['jlpt_level']}.
@@ -127,12 +160,14 @@ Target grammar patterns: {json.dumps(scenario.get('target_grammar', []), ensure_
 User objectives: {json.dumps(scenario['user_objectives'], ensure_ascii=False)}.
 Recent recurring user mistakes (subtly steer conversation to let the user practice these again):
 {mistakes_block}
+{guided_block}
 
 Rules:
-1. Keep reply_ja concise (1-2 natural Japanese sentences) matching the JLPT level and register.
+1. Keep reply_ja concise ({"1 short beginner sentence" if guided_mode else "1-2 natural Japanese sentences"}) matching the JLPT level and register.
 2. Evaluate the user's latest Japanese utterance for particles, verb conjugation, vocabulary, and register.
 3. Only include corrections for genuine errors or unnatural phrasing; do not invent errors if the Japanese is valid.
-4. In completed_objectives, return the exact strings from user_objectives that the user has cumulatively achieved across the conversation so far."""
+4. In completed_objectives, return the exact strings from user_objectives that the user has cumulatively achieved across the conversation so far.
+5. {"Always return 2-3 helpful hint_chips for the user's next turn." if guided_mode else "Leave hint_chips as an empty list unless helpful."}"""
 
         transcript = "\n".join(
             f"{h['speaker'].upper()}: {h['text_ja']}" for h in history[-10:]
@@ -147,6 +182,8 @@ Rules:
         user_text_ja: str,
         recent_mistakes: list[str],
         provider: str | None = None,
+        guided_mode: bool = False,
+        unit_id: str | None = None,
     ) -> RoleplayTurnOutput:
         active_provider = (
             self.normalize_provider(provider) if provider is not None else self.provider
@@ -156,6 +193,8 @@ Rules:
             history=history,
             user_text_ja=user_text_ja,
             recent_mistakes=recent_mistakes,
+            guided_mode=guided_mode,
+            unit_id=unit_id,
         )
         if active_provider == "groq":
             return await self._respond_groq(system_instruction, prompt)

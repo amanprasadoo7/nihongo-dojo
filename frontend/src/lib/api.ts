@@ -1,8 +1,11 @@
 import {
+  AsrTranscribeResponse,
+  CompleteNodeResponse,
   HealthStatus,
   LlmProvider,
   LlmProviderStatus,
   MistakeRecord,
+  RoadmapResponse,
   ScenarioRecord,
   ShadowingResponse,
   SrsCardRecord,
@@ -121,4 +124,37 @@ export const api = {
         body: JSON.stringify(payload),
       })
     ).card,
+
+  getRoadmap: () => jsonFetch<RoadmapResponse>("/api/roadmap"),
+
+  completeRoadmapNode: (nodeId: string, wordsSpoken = 0) =>
+    jsonFetch<CompleteNodeResponse>(`/api/roadmap/${nodeId}/complete`, {
+      method: "POST",
+      body: JSON.stringify({ words_spoken: wordsSpoken }),
+    }),
+
+  seedNodeSrs: (nodeId: string) =>
+    jsonFetch<{ node_id: string; cards: SrsCardRecord[] }>(
+      `/api/roadmap/${nodeId}/seed-srs`,
+      { method: "POST" }
+    ),
+
+  transcribeAudio: async (
+    audioBuffer: ArrayBuffer,
+    expectedJa = ""
+  ): Promise<AsrTranscribeResponse> => {
+    const res = await fetch(
+      `${API_URL}/api/asr/transcribe?expected_ja=${encodeURIComponent(expectedJa)}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: audioBuffer,
+      }
+    );
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(`ASR ${res.status}: ${detail}`);
+    }
+    return res.json() as Promise<AsrTranscribeResponse>;
+  },
 };

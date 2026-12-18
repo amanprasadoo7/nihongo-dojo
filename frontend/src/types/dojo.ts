@@ -1,10 +1,20 @@
+export type ScriptMode = "romaji_kana" | "kana_furigana" | "native";
+
 export interface JapaneseToken {
   surface: string;
   reading_hira: string;
+  romaji?: string;
   lemma: string;
   pos: string;
   accent_type: string | null;
   needs_furigana: boolean;
+  meaning_en?: string | null;
+}
+
+export interface HintChip {
+  jp: string;
+  romaji: string;
+  en: string;
 }
 
 export interface VoicevoxMora {
@@ -79,6 +89,7 @@ export interface OpeningTurn {
     accent_phrases: AccentPhrase[];
     audio_base64: string;
     audio_path: string | null;
+    hint_chips?: HintChip[];
   };
 }
 
@@ -99,6 +110,7 @@ export interface TurnResult {
     accent_phrases: AccentPhrase[];
     audio_base64: string;
     audio_path: string | null;
+    hint_chips?: HintChip[];
   };
   completed_objectives: string[];
   session_complete: boolean;
@@ -169,4 +181,84 @@ export interface HealthStatus {
   llm_configured: boolean;
   providers: Record<LlmProvider, LlmProviderInfo>;
   asr_model: string;
+}
+
+export type RoadmapNodeType = "intro" | "srs" | "shadowing" | "roleplay";
+export type RoadmapNodeStatus = "locked" | "available" | "completed";
+
+export interface SoundIntroItem {
+  ja: string;
+  hira: string;
+  romaji: string;
+  en: string;
+  sound_note: string;
+  syllables: string[];
+}
+
+export interface RoadmapSrsSeed {
+  id: string;
+  target_word: string;
+  reading_hira: string;
+  meaning_en: string;
+  sentence_ja: string;
+  sentence_en: string;
+  pitch_pattern: string | null;
+}
+
+export interface RoadmapNode {
+  id: string;
+  unit_id: string;
+  type: RoadmapNodeType;
+  title: string;
+  subtitle: string;
+  estimated_minutes: number;
+  status: RoadmapNodeStatus;
+  completed_at: string | null;
+  words_spoken: number;
+  speaker_id?: number;
+  speed_scale?: number;
+  items?: SoundIntroItem[];
+  lines?: ShadowingLine[];
+  seed_cards?: RoadmapSrsSeed[];
+  scenario_id?: string;
+  guided_mode?: boolean;
+  max_turns?: number;
+  hints_hidden_by_default?: boolean;
+  opening_hint_chips?: HintChip[];
+}
+
+export interface RoadmapUnit {
+  id: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  hiragana: string[];
+  hiragana_label: string;
+  nodes: RoadmapNode[];
+  completed_count: number;
+  total_count: number;
+}
+
+export interface RoadmapResponse {
+  title: string;
+  units: RoadmapUnit[];
+  total_words_spoken: number;
+  completed_nodes: number;
+  total_nodes: number;
+  next_node_id: string | null;
+}
+
+export interface CompleteNodeResponse {
+  node_id: string;
+  status: string;
+  completed_at: string;
+  newly_unlocked_node_id: string | null;
+  total_words_spoken: number;
+}
+
+export interface AsrTranscribeResponse {
+  transcript_ja: string;
+  romaji: string;
+  tokens: JapaneseToken[];
+  expected_ja: string;
 }

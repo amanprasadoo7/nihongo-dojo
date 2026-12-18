@@ -85,6 +85,15 @@ CREATE TABLE IF NOT EXISTS shadowing_cache (
     created_at          TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
 
+CREATE TABLE IF NOT EXISTS user_progress (
+    node_id             TEXT PRIMARY KEY,
+    unit_id             TEXT NOT NULL,
+    status              TEXT NOT NULL DEFAULT 'locked',
+    completed_at        TEXT,
+    words_spoken        INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE INDEX IF NOT EXISTS idx_mistakes_active ON mistakes_log(resolved, last_seen_at DESC);
 CREATE INDEX IF NOT EXISTS idx_srs_due ON srs_cards(due);
 CREATE INDEX IF NOT EXISTS idx_turns_session ON turns(session_id, turn_index);
+CREATE INDEX IF NOT EXISTS idx_progress_unit ON user_progress(unit_id, status);

@@ -64,7 +64,7 @@ export function LlmProviderSwitch({
 
   return (
     <div
-      className="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 p-0.5 text-xs"
+      className="inline-flex items-center rounded-xl border border-[#E6DFD3] bg-white p-0.5 text-xs"
       role="group"
       aria-label="LLM Provider"
     >
@@ -82,18 +82,18 @@ export function LlmProviderSwitch({
             disabled={switching}
             onClick={() => handleSelect(id)}
             title={title}
-            className={`inline-flex items-center gap-1.5 rounded px-2.5 py-1 font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-medium transition-colors ${
               active
                 ? info.configured
-                  ? "bg-emerald-600 text-white"
-                  : "bg-amber-600 text-white"
-                : "text-zinc-400 hover:text-zinc-100"
+                  ? "bg-[#3E7B5A] text-white"
+                  : "bg-amber-500 text-white"
+                : "text-[#6A706C] hover:text-[#1E2421]"
             }`}
           >
             <span>{label}</span>
             {!info.configured && (
               <span
-                className="h-1.5 w-1.5 rounded-full bg-amber-300"
+                className="h-1.5 w-1.5 rounded-full bg-amber-200"
                 aria-hidden="true"
               />
             )}
